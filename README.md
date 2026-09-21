@@ -343,14 +343,38 @@ ventana negra). Si algo sale mal, los datos de antes quedan en la carpeta
 
 ```
 TALLER/
-├─ INICIAR-TALLER.bat     arranque
-├─ DATOS-DE-EJEMPLO.bat   cargar / borrar datos de prueba
-├─ server/                servidor y API
-├─ public/                interfaz
-├─ herramientas/          scripts sueltos (datos de ejemplo)
-├─ datos/taller.db        base de datos (y copias/)
-└─ ROADMAP.md             lo que queda por hacer
+├─ INICIAR-TALLER.bat           arranque
+├─ ACTUALIZAR.bat               llevar una versión nueva al taller
+├─ PROBAR.bat                   pruebas automáticas
+├─ DATOS-DE-EJEMPLO.bat         cargar / borrar datos de prueba
+├─ DATOS-DE-DEMOSTRACION.bat    instalar la base de demostración
+├─ server/                      servidor y API
+├─ public/                      interfaz
+├─ herramientas/                pruebas, demo y capturas
+├─ demo/taller-demo.db          datos de demostración (inventados)
+├─ docs/capturas/               imágenes de este archivo
+├─ datos/taller.db              base de datos (y copias/)
+└─ ROADMAP.md                   lo que queda por hacer
 ```
 
 Para cambiar el puerto, edite `INICIAR-TALLER.bat` y ponga antes de `node`:
 `set PUERTO=5000`.
+
+---
+
+## ❤️ Why buy me a coffee?
+
+If any of my repositories have been useful to you, saved you time, or inspired you in any way, you can support my work by buying me a coffee ☕
+Your support helps me to:
+
+Keep projects maintained and improved
+
+Create new open source repositories
+
+Spend more time documenting and explaining the code
+
+👉 Buy me a coffee here:
+
+<a href="https://buymeacoffee.com/joseparedes" target="_blank">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="200"/>
+</a>
