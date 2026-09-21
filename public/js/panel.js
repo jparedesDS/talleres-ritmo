@@ -90,11 +90,14 @@ export async function vistaPanel(contenedor) {
       : el('p', { clase: 'sutil', texto: 'Sin citas en los próximos 7 días.' })
   );
 
+  // append() convierte un null en el texto "null", así que se filtran antes
   vaciar(contenedor).append(
-    avisoCopias(),
-    kpis,
-    el('div', { clase: 'panel-rejilla' }, hoy, el('div', { clase: 'rejilla' }, porConfirmar, avisosItv)),
-    el('div', { estilo: { marginTop: '14px' } }, proximas)
+    ...[
+      avisoCopias(),
+      kpis,
+      el('div', { clase: 'panel-rejilla' }, hoy, el('div', { clase: 'rejilla' }, porConfirmar, avisosItv)),
+      el('div', { estilo: { marginTop: '14px' } }, proximas),
+    ].filter(Boolean)
   );
   alRefrescar(recargar);
 }

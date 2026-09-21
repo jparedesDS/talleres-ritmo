@@ -4,6 +4,8 @@ Programa de agenda y fichero de clientes/vehículos para un taller mecánico.
 Funciona en el navegador, se instala en un solo equipo y el resto del taller
 entra desde la red local. No necesita internet ni instalar nada de `npm`.
 
+![El panel del día](docs/capturas/panel.png)
+
 ---
 
 ## 1. Poner en marcha
@@ -134,6 +136,13 @@ ausencias del último mes.
 - El porcentaje de la cabecera de cada columna es la **ocupación del día**.
 - **Vista semana**: las siete columnas de la semana de un vistazo.
 
+![Agenda del día por bahías](docs/capturas/agenda.png)
+
+El listado de *Citas* da la otra vista: todas las citas de un periodo, con
+filtros por estado y buscador.
+
+![Listado de citas](docs/capturas/citas.png)
+
 ### Estados de la cita
 `Pendiente → Confirmada → En taller → En reparación → Terminada → Entregada`,
 más `No presentado` y `Anulada`. Al pasar a *En taller* se pueden apuntar los
@@ -148,6 +157,22 @@ La plantilla se cambia en *Ajustes → Avisos*.
 ### Buscador
 La barra de arriba busca a la vez en matrículas, clientes, teléfonos y citas.
 Atajos: `/` para ir al buscador y `Alt+N` para una cita nueva.
+
+### Fichas de cliente y vehículo
+
+Un mismo cliente puede tener **varios coches** (el suyo, el de su mujer, el de
+sus hijos, o toda una flota). Su ficha los reúne todos, con el estado de la
+ITV de cada uno y el historial completo de visitas.
+
+![Ficha de un cliente con dos vehículos](docs/capturas/clientes.png)
+
+### Informes
+
+Ocupación por bahía, reparto de citas por estado, servicios más pedidos,
+clientes más frecuentes y tasa de ausencias, del periodo que se elija. Todo
+exportable a CSV para abrirlo en Excel.
+
+![Informes del periodo](docs/capturas/informes.png)
 
 ### Ajustes
 - **Taller**: nombre, teléfono y prefijo de país para WhatsApp.
@@ -178,6 +203,12 @@ recargar ni perder lo que se esté mirando.
 
 La única excepción son los colores de servicios y bahías dentro de *Ajustes*:
 ahí se ven siempre de verdad, porque son el dato que se está eligiendo.
+
+La misma pantalla en las dos apariencias:
+
+| Color | Sobrio |
+| ----- | ------ |
+| ![Panel en color](docs/capturas/panel.png) | ![Panel en gris](docs/capturas/panel-sobrio.png) |
 
 ### Imagen de Ritmo Talleres
 El programa usa el logotipo, el icono y los colores de ritmotalleres.es:
@@ -254,6 +285,18 @@ fallado.
 
 Conviene lanzarlo **antes de llevar una versión nueva al taller**: si algo se
 ha roto, sale aquí y no allí.
+
+### Rehacer las capturas de este archivo
+
+Las imágenes de arriba se generan solas:
+
+```
+node herramientas/capturas.js
+```
+
+Arranca el programa con los **datos de demostración** en una carpeta temporal,
+abre Chrome sin ventana, recorre las pantallas y reescribe `docs/capturas/`.
+No usa datos reales y no deja nada instalado.
 
 ### Actualizar el programa del taller
 

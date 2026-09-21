@@ -49,22 +49,29 @@ fs.copyFileSync(origen, destino);
 // --- Traer las citas a la semana actual ---------------------------------
 const diaISO = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const lunesDe = (d) => {
-  const f = new Date(d);
-  f.setDate(f.getDate() - ((f.getDay() + 6) % 7));
+
+/** Hoy, o el lunes siguiente si hoy cae en fin de semana (el taller cierra). */
+function diaDeReferencia() {
+  const f = new Date();
+  if (f.getDay() === 6) f.setDate(f.getDate() + 2);
+  if (f.getDay() === 0) f.setDate(f.getDate() + 1);
   return f;
-};
+}
 
 const db = new DatabaseSync(destino);
 const citas = db.prepare('SELECT id, fecha FROM citas ORDER BY fecha').all();
 if (citas.length) {
   // La demo se armó alrededor de una semana concreta: la desplazamos entera
-  // para que el día con más trabajo caiga en el lunes de esta semana.
+  // para que el día con más trabajo caiga HOY y se vea el programa con faena.
   const cuenta = new Map();
   for (const c of citas) cuenta.set(c.fecha, (cuenta.get(c.fecha) || 0) + 1);
   const masCargado = [...cuenta.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0];
   const [y, m, d] = masCargado.split('-').map(Number);
-  const dias = Math.round((lunesDe(new Date()) - lunesDe(new Date(y, m - 1, d))) / 86400000);
+  const referencia = diaDeReferencia();
+  const dias = Math.round(
+    (new Date(referencia.getFullYear(), referencia.getMonth(), referencia.getDate())
+      - new Date(y, m - 1, d)) / 86400000
+  );
 
   if (dias !== 0) {
     const mover = db.prepare('UPDATE citas SET fecha = ? WHERE id = ?');
@@ -74,7 +81,7 @@ if (citas.length) {
       f.setDate(f.getDate() + dias);
       mover.run(diaISO(f), c.id);
     }
-    console.log(`Citas desplazadas ${dias} día(s) para caer en la semana actual.`);
+    console.log(`Citas desplazadas ${dias} día(s) para que el día de más trabajo sea hoy.`);
   }
 }
 const n = db.prepare('SELECT COUNT(*) AS n FROM citas').all()[0].n;
